@@ -45,22 +45,36 @@ export async function POST(req) {
     </html>
   `;
 
+  // Trim env values: a stray space/newline pasted into Vercel makes the address invalid
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpPort = Number(process.env.SMTP_PORT?.trim());
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
+
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT),
-    secure: Number(process.env.SMTP_PORT) === 465, // true for 465, false for 587
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpPort === 465, // true for 465, false for 587
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+      user: smtpUser,
+      pass: smtpPass,
     },
   });
 
-  await transporter.sendMail({
-    from: `"Website Inquiry" <${process.env.SMTP_USER}>`,
-    to: process.env.SMTP_USER,
-    subject: `New Inquiry from ${name}`,
-    html,
-  });
+  try {
+    await transporter.sendMail({
+      from: `"Website Inquiry" <${smtpUser}>`,
+      to: smtpUser,
+      subject: `New Inquiry from ${name}`,
+      html,
+    });
+  } catch (error) {
+    console.error('Contact email failed:', error.code, error.message);
+    return new Response(
+      JSON.stringify({ success: false, error: error.code || 'SEND_FAILED' }),
+      { status: 500 }
+    );
+  }
 
   return new Response(JSON.stringify({ success: true }), { status: 200 });
 } 
