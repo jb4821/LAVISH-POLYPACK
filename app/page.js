@@ -28,7 +28,6 @@ import {
   Phone,
   Email,
   LocationOn,
-  Eco,
 } from '@mui/icons-material';
 import ImageSlider from '../components/ImageSlider';
 import Link from 'next/link';
