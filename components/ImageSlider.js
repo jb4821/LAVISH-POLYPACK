@@ -364,12 +364,6 @@ const ImageSlider = () => {
         'Delivering unmatched quality with precision-engineered PP woven products you can trust.',
     },
     {
-      src: '/image_3_slide.JPG',
-      title: 'Strength that outperforms the competition',
-      description:
-        'Exceptional strength and innovation to thrive in today’s competitive world.',
-    },
-    {
       src: '/image_4_slide.JPG',
       title: 'State-of-the-art machinery for flawless production',
       description:
